@@ -1,8 +1,8 @@
-"""Database tables. Phase 1: users, restaurants, dishes. (Carts/orders come in Phase 2.)"""
+"""Database tables. Users, restaurants, dishes (Phase 1); cart, confirmations, orders (Phase 2)."""
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -67,3 +67,58 @@ class Dish(Base):
     price: Mapped[int] = mapped_column(Integer)              # rupees
     prep_minutes: Mapped[int] = mapped_column(Integer)
     rating: Mapped[float] = mapped_column(Float)
+
+
+# ====================================================================== Phase 2: cart, confirmation, orders
+class CartItem(Base):
+    """One line of a user's cart. A user's cart is simply all the rows with their user_id.
+    (The restaurant is the dish's restaurant; the service layer keeps a cart to ONE restaurant.)"""
+    __tablename__ = "cart_items"
+    __table_args__ = (UniqueConstraint("user_id", "dish_id", name="one_line_per_dish"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"))
+    quantity: Mapped[int] = mapped_column(Integer)
+
+
+class Confirmation(Base):
+    """The confirmation id that preview_order hands out and place_order demands.
+
+    It is a row in OUR database, not something the AI makes up. It is tied to one user, to the exact
+    cart contents (cart_hash), it expires, and it can be used only once."""
+    __tablename__ = "confirmations"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)      # "cnf_" + random hex
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    cart_hash: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[str] = mapped_column(String(20), primary_key=True)      # "ORD-" + random hex
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"))
+    status: Mapped[str] = mapped_column(String(20), default="PLACED")
+    total: Mapped[int] = mapped_column(Integer)
+    delivery_address: Mapped[str] = mapped_column(String(300))
+    prep_minutes: Mapped[int] = mapped_column(Integer)                 # slowest dish in the order
+    travel_minutes: Mapped[int] = mapped_column(Integer)
+    placed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class OrderItem(Base):
+    """A copy of what was ordered (name and price at that moment), so later menu changes never rewrite history."""
+    __tablename__ = "order_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    order_id: Mapped[str] = mapped_column(ForeignKey("orders.id"), index=True)
+    dish_id: Mapped[str] = mapped_column(String(10))
+    name: Mapped[str] = mapped_column(String(100))
+    unit_price: Mapped[int] = mapped_column(Integer)
+    quantity: Mapped[int] = mapped_column(Integer)

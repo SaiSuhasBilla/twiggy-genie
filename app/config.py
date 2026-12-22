@@ -34,5 +34,17 @@ ROAD_FACTOR = 1.3
 AVG_SPEED_KMPH = 25
 MIN_TRAVEL_MINUTES = 5
 
-# Safety limit: asking for more than this requires an explicit second confirmation (Phase 2)
+# Safety limit: an order above this needs an explicit SECOND confirmation (same for orders over the user's budget)
 HIGH_VALUE_ORDER_LIMIT = 2000
+
+# A confirmation id from preview_order stops working after this many seconds
+CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "300"))
+
+# Order simulator: one "delivery minute" lasts this many real seconds (so a demo delivery takes ~1-2 minutes).
+# Set SIM_SECONDS_PER_MINUTE=60 for real time.
+SIM_SECONDS_PER_MINUTE = float(os.getenv("SIM_SECONDS_PER_MINUTE", "3"))
+# Real seconds before PLACED becomes ACCEPTED, and ACCEPTED becomes PREPARING
+SIM_ACCEPT_AFTER_S = 6
+SIM_PREPARE_AFTER_S = 12
+
+MAX_QTY_PER_DISH = 20
