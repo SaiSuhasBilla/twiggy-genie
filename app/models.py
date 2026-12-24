@@ -122,3 +122,14 @@ class OrderItem(Base):
     name: Mapped[str] = mapped_column(String(100))
     unit_price: Mapped[int] = mapped_column(Integer)
     quantity: Mapped[int] = mapped_column(Integer)
+
+
+class Preference(Base):
+    """Something the user told Genie to remember ("I prefer less oil"). Stored in THEIR words, extracted by code
+    from their own messages - the AI model cannot write here, so injected text can't plant a "preference"."""
+    __tablename__ = "preferences"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    text: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

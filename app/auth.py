@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.config import ACCESS_TOKEN_HOURS, EVAL_TOKEN_DAYS, SECRET_KEY
 from app.db import get_db
+from app.errors import ServiceError
 from app.models import User
 
 _ALGORITHM = "HS256"
@@ -74,4 +75,28 @@ def get_current_user(
     user = db.get(User, user_id)
     if user is None:
         raise unauthorized
+    return user
+
+
+def bearer_token(header: str | None) -> str | None:
+    """'Bearer abc.def' -> 'abc.def'. Returns None if the header is missing or not a Bearer header."""
+    if not header:
+        return None
+    scheme, _, token = header.strip().partition(" ")
+    return token.strip() or None if scheme.lower() == "bearer" else None
+
+
+def user_from_authorization(db: Session, header: str | None) -> User:
+    """Same job as get_current_user, for code that is not a FastAPI endpoint (the MCP tools).
+    Called on EVERY tool call, with the header of that very request - nothing is remembered between calls."""
+    token = bearer_token(header)
+    if token is None:
+        raise ServiceError("UNAUTHENTICATED", "Missing bearer token.", 401)
+    try:
+        user_id = user_id_from_token(token)
+    except jwt.PyJWTError:
+        raise ServiceError("UNAUTHENTICATED", "Invalid or expired token.", 401)
+    user = db.get(User, user_id)
+    if user is None:
+        raise ServiceError("UNAUTHENTICATED", "Unknown user.", 401)
     return user

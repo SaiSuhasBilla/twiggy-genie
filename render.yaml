@@ -1,0 +1,20 @@
+# Render "Blueprint": describes how to run Twiggy. Render reads this file when you connect the GitHub repo.
+# The database is NOT created here: we use Neon (free Postgres) and paste its connection string in the dashboard.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: python
+    region: singapore            # same region as the Neon database
+    plan: free                   # free sleeps after 15 min idle; a keep-alive ping or the $7 Starter plan fixes that
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL        # paste your Neon connection string in the Render dashboard
+        sync: false
+      - key: SECRET_KEY          # signs login tokens; Render generates a long random value once
+        generateValue: true
+      - key: GEMINI_API_KEY      # Genie's AI key (free from Google AI Studio); paste in the dashboard
+        sync: false
+      - key: GROQ_API_KEY        # optional fallback model
+        sync: false

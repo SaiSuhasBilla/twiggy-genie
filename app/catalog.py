@@ -4,6 +4,7 @@ The REST routes (Phase 1) and the MCP tools (Phase 3) both call these functions,
 the rules are written once. The user's diet and allergens are ALWAYS applied here,
 on the server; callers cannot switch them off.
 """
+import difflib
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -14,7 +15,7 @@ from sqlalchemy.orm import Session
 from app import geo, policy, vocab
 from app.models import Dish, Restaurant, User
 from app.safety import sanitize_description
-from app.schemas import DishOut, MenuOut, RestaurantInfo, RestaurantOut, SearchOut
+from app.schemas import DishOut, MenuOut, RestaurantInfo, RestaurantOut, RestaurantRef, SearchOut
 
 
 class NotFound(Exception):
@@ -25,6 +26,7 @@ class NotFound(Exception):
 class Filters:
     # restaurant-level
     city: str | None = None
+    name: str | None = None          # restaurant name, e.g. "Spice Junction 13"
     cuisine: str | None = None
     min_rating: float | None = None
     include_closed: bool = False
@@ -125,6 +127,30 @@ def _partition(dishes: list[Dish], r: Restaurant, user: User, f: Filters, allerg
     return allowed, blocked
 
 
+def _name_matches(restaurant_name: str, tokens: list[str]) -> bool:
+    """Every search word must match a word of the name: numbers exactly ("7" is not "97"), text by its start ("junc" -> "Junction")."""
+    words = re.findall(r"[a-z0-9]+", restaurant_name.lower())
+    return all(any(w == t if t.isdigit() else w.startswith(t) for w in words) for t in tokens)
+
+
+def _did_you_mean(name: str, restaurants: list[Restaurant], limit: int = 3) -> list[RestaurantRef]:
+    """The user asked for a restaurant that does not exist. Suggest the closest real ones.
+
+    Score = how similar the names look, plus a bonus when the trailing number matches
+    ("Spice House 7" -> "Dosa Junction 7"), since people often remember the number."""
+    want = name.lower().strip()
+    number = re.search(r"(\d+)\s*$", want)
+    scored = []
+    for r in restaurants:
+        score = difflib.SequenceMatcher(None, want, r.name.lower()).ratio()
+        if number and r.name.lower().endswith(" " + number.group(1)):
+            score += 0.3
+        scored.append((score, r))
+    scored.sort(key=lambda pair: -pair[0])
+    return [RestaurantRef(id=r.id, name=r.name, cuisine=r.cuisine, is_open=r.is_open)
+            for score, r in scored[:limit] if score >= 0.6]
+
+
 def _effective_allergens(user: User, f: Filters) -> list[str]:
     extra = vocab.normalize_allergens(f.exclude_allergens)
     return list(dict.fromkeys([*(user.allergens or []), *extra]))
@@ -138,7 +164,8 @@ def search_restaurants(db: Session, user: User, f: Filters) -> SearchOut:
     tokens = _tokens(f.q)
 
     stmt = select(Restaurant).where(Restaurant.city == city)
-    if not f.include_closed:
+    # Asking for a restaurant by name also finds it when closed, so we can say "it is closed" instead of "not found".
+    if not (f.include_closed or f.name):
         stmt = stmt.where(Restaurant.is_open.is_(True))
     if f.min_rating is not None:
         stmt = stmt.where(Restaurant.rating >= f.min_rating)
@@ -146,6 +173,14 @@ def search_restaurants(db: Session, user: User, f: Filters) -> SearchOut:
     if f.cuisine:
         want = f.cuisine.strip().lower()
         restaurants = [r for r in restaurants if want in r.cuisine.lower()]
+    suggestions: list[RestaurantRef] = []
+    if f.name:
+        name_tokens = re.findall(r"[a-z0-9]+", f.name.lower())
+        by_name = [r for r in restaurants if _name_matches(r.name, name_tokens)]
+        if not by_name:
+            in_city = list(db.scalars(select(Restaurant).where(Restaurant.city == city)))
+            suggestions = _did_you_mean(f.name, in_city)
+        restaurants = by_name
 
     dishes_by_restaurant: dict[str, list[Dish]] = defaultdict(list)
     if restaurants:
@@ -189,6 +224,7 @@ def search_restaurants(db: Session, user: User, f: Filters) -> SearchOut:
         restaurants=results[: f.limit],
         hidden_dish_count=hidden_total,
         hidden_due_to_profile=dict(hidden),
+        did_you_mean=suggestions,
     )
 
 

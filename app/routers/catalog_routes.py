@@ -16,6 +16,7 @@ router = APIRouter(prefix="/api", tags=["catalogue"])
 @router.get("/restaurants", response_model=SearchOut)
 def search(
     city: str | None = Query(None, description="Defaults to the user's city"),
+    name: str | None = Query(None, description="Restaurant name (or part of it), e.g. 'Spice Junction 13'"),
     cuisine: str | None = None,
     q: str | None = Query(None, description="Dish keywords, e.g. 'paneer biryani' or 'dessert'"),
     veg: bool = Query(False, description="Only vegetarian dishes (on top of the profile diet)"),
@@ -34,7 +35,7 @@ def search(
     user: User = Depends(get_current_user),
 ):
     f = catalog.Filters(
-        city=city, cuisine=cuisine, q=q, veg_only=veg, min_price=min_price, max_price=max_price,
+        city=city, name=name, cuisine=cuisine, q=q, veg_only=veg, min_price=min_price, max_price=max_price,
         min_rating=min_rating, max_eta=max_eta, min_spice=min_spice, max_spice=max_spice,
         exclude_allergens=exclude_allergens, include_closed=include_closed, sort=sort,
         limit=limit, dishes_per_restaurant=dishes_per_restaurant,

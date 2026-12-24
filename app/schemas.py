@@ -127,6 +127,14 @@ class RestaurantOut(RestaurantInfo):
     matching_dishes: list[DishOut]
 
 
+class RestaurantRef(BaseModel):
+    """A short pointer to a restaurant, used for 'did you mean' suggestions."""
+    id: str
+    name: str
+    cuisine: str
+    is_open: bool
+
+
 class SearchOut(BaseModel):
     city: str
     profile_filters_applied: dict   # {"diet": ..., "allergens": [...]} - always enforced server-side
@@ -134,6 +142,7 @@ class SearchOut(BaseModel):
     restaurants: list[RestaurantOut]
     hidden_dish_count: int          # matching dishes hidden because they break the profile
     hidden_due_to_profile: dict[str, int]   # e.g. {"allergen:shellfish": 12}
+    did_you_mean: list[RestaurantRef] = []  # only when a restaurant NAME was searched and nothing matched
 
 
 class MenuOut(BaseModel):

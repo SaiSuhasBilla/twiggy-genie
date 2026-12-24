@@ -48,3 +48,29 @@ SIM_ACCEPT_AFTER_S = 6
 SIM_PREPARE_AFTER_S = 12
 
 MAX_QTY_PER_DISH = 20
+
+
+# ---------------------------------------------------------------- Genie (the chat agent), Phase 4
+# The LLM is reached through an OpenAI-compatible "chat completions" API. Gemini and Groq both offer one,
+# so a single small adapter (app/agent/llm.py) serves both. Put keys in .env, never in the code.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")   # own free quota; "" turns it off
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "")        # "gemini" or "groq" to choose which is tried first
+LLM_STREAM = os.getenv("LLM_STREAM", "true").lower() != "false"
+# Optional: any other OpenAI-compatible provider
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "")
+LLM_API_KEY = os.getenv("LLM_API_KEY", "")
+LLM_MODEL = os.getenv("LLM_MODEL", "")
+
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "")   # optional, e.g. "low"
+MAX_AGENT_STEPS = 8            # model calls per user message (stops endless tool loops)
+CHAT_SESSION_TTL_HOURS = 6
+MAX_SAVED_PREFERENCES = 20
+
+
+def mcp_internal_url() -> str:
+    """Where Genie finds the MCP server. It is a client of our own /mcp, exactly like any other AI assistant."""
+    return os.getenv("MCP_INTERNAL_URL") or f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
