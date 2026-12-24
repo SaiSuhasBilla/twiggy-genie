@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy · Genie</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ Login / sign-up screen (shown until we have a token) ============ -->
+<section id="auth" class="auth hidden">
+  <div class="auth-card">
+    <h1>🌿 Twiggy</h1>
+    <p class="muted">Order food by chatting with <b>Genie</b>.</p>
+
+    <div class="tabs" id="auth-tabs">
+      <button data-tab="quick" class="active">Quick start</button>
+      <button data-tab="signup">Sign up</button>
+      <button data-tab="login">Log in</button>
+    </div>
+
+    <form id="auth-form">
+      <div id="f-credentials" class="hidden">
+        <label>Email <input id="a-email" type="email" autocomplete="email"></label>
+        <label>Password <input id="a-password" type="password" minlength="8" autocomplete="current-password"></label>
+      </div>
+
+      <div id="f-profile">
+        <label>Diet
+          <select id="a-diet">
+            <option value="veg">Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </label>
+        <label>City
+          <select id="a-city">
+            <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+            <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+          </select>
+        </label>
+        <label>Budget per order (₹) <input id="a-budget" type="number" min="1" value="500"></label>
+        <fieldset>
+          <legend>Allergies</legend>
+          <div id="a-allergens" class="chips-check"></div>
+        </fieldset>
+      </div>
+
+      <button class="primary" type="submit" id="auth-submit">Start</button>
+      <p id="auth-error" class="error"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Main app ============ -->
+<div id="app" class="app hidden">
+  <header>
+    <div class="brand">🌿 Twiggy <span class="muted">· Genie</span></div>
+    <div class="header-right">
+      <label class="toggle" title="Read Genie's answers aloud"><input type="checkbox" id="speak-toggle"> 🔊</label>
+      <button id="new-chat" class="ghost">New chat</button>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <div id="llm-banner" class="banner hidden">
+    The AI model is not configured on the server yet. Set <code>GEMINI_API_KEY</code> or <code>GROQ_API_KEY</code> and restart.
+  </div>
+
+  <main>
+    <!-- chat column -->
+    <section class="chat">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="suggestions" class="suggestions"></div>
+      <form id="chat-form" class="composer">
+        <button type="button" id="mic" class="icon" title="Speak">🎤</button>
+        <input id="chat-input" autocomplete="off" maxlength="2000" placeholder="What would you like to eat?">
+        <button class="primary" id="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- side column -->
+    <aside class="side">
+      <div class="panel">
+        <h2>Your cart</h2>
+        <div id="cart"></div>
+      </div>
+      <div class="panel hidden" id="order-panel">
+        <h2>Your order</h2>
+        <div id="order"></div>
+      </div>
+      <div class="panel">
+        <h2>Profile</h2>
+        <div id="profile"></div>
+        <button id="edit-profile" class="ghost small">Edit</button>
+      </div>
+      <div class="panel">
+        <h2>Things Genie remembers</h2>
+        <ul id="prefs" class="prefs"></ul>
+        <p class="muted small">Say "remember that I like less oil" to add one.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- profile editor -->
+<dialog id="profile-dialog">
+  <form method="dialog" id="profile-form">
+    <h2>Edit profile</h2>
+    <label>Diet
+      <select id="p-diet">
+        <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+        <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option>
+      </select>
+    </label>
+    <label>City
+      <select id="p-city">
+        <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+        <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+      </select>
+    </label>
+    <label>Budget per order (₹) <input id="p-budget" type="number" min="1"></label>
+    <fieldset><legend>Allergies</legend><div id="p-allergens" class="chips-check"></div></fieldset>
+    <div class="row">
+      <button type="button" id="p-cancel" class="ghost">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+    <p id="p-error" class="error"></p>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

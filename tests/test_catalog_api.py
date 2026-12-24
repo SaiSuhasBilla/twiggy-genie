@@ -159,3 +159,31 @@ def test_search_in_another_city_uses_that_citys_centre(client, make_user):
     res = search(client, h, city="pune")
     assert res["city"] == "Pune" and res["restaurants"]
     assert all(r["distance_km"] < 40 for r in res["restaurants"])   # measured from Pune, not from Mumbai
+
+
+# ---------------------------------------------------------------- restaurant name search (Phase 4)
+def test_search_by_restaurant_name(client, make_user):
+    h = make_user(diet="nonveg", city="Bengaluru")
+    r = client.get("/api/restaurants", params={"name": "dosa junction 7"}, headers=h).json()
+    assert [x["id"] for x in r["restaurants"]] == ["R007"] and r["did_you_mean"] == []
+
+
+def test_closed_restaurant_is_found_by_name_and_marked_closed(client, make_user):
+    h = make_user(diet="nonveg", city="Bengaluru")
+    r = client.get("/api/restaurants", params={"name": "Spice Junction 13"}, headers=h).json()
+    assert [(x["id"], x["is_open"]) for x in r["restaurants"]] == [("R013", False)]
+
+
+def test_unknown_restaurant_name_gets_did_you_mean(client, make_user):
+    """'Spice House 7' does not exist; R007 has the same number and is in the user's city."""
+    h = make_user(diet="nonveg", city="Bengaluru")
+    r = client.get("/api/restaurants", params={"name": "Spice House 7"}, headers=h).json()
+    assert r["restaurants"] == [] and r["total_matches"] == 0
+    assert "R007" in [x["id"] for x in r["did_you_mean"]]
+    assert 0 < len(r["did_you_mean"]) <= 3
+
+
+def test_nonsense_restaurant_name_has_no_suggestions(client, make_user):
+    h = make_user(diet="nonveg", city="Bengaluru")
+    r = client.get("/api/restaurants", params={"name": "zzzzqqqq"}, headers=h).json()
+    assert r["restaurants"] == [] and r["did_you_mean"] == []

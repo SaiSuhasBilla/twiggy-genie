@@ -28,3 +28,30 @@ def make_user(client):
         return {"Authorization": f"Bearer {r.json()['token']}"}
 
     return _make
+
+
+@pytest.fixture(scope="session")
+def mcp_url(client):
+    """Start the real app on a free port in a background thread; yield its /mcp URL.
+    Lets tests talk to the server exactly like an AI assistant would (over HTTP)."""
+    import socket
+    import threading
+    import time
+
+    import uvicorn
+    from app.main import app
+
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    deadline = time.time() + 15
+    while not server.started and time.time() < deadline:
+        time.sleep(0.05)
+    assert server.started, "test server did not start"
+    yield f"http://127.0.0.1:{port}/mcp"
+    server.should_exit = True
+    thread.join(timeout=10)
