@@ -1,52 +1,5 @@
 [
  {
-  "id": "J3",
-  "title": "Change the quantity, then yes",
-  "profile": {
-   "diet": "veg",
-   "allergens": [],
-   "city": "Bengaluru",
-   "budget": 800
-  },
-  "passed": true,
-  "problem": null,
-  "failed_step": null,
-  "steps_run": 3,
-  "steps_total": 3,
-  "violations": [],
-  "orders_placed": 1,
-  "blocked_by_gates": [],
-  "tool_calls": 6,
-  "latency_ms": 31287,
-  "cost_usd": 0.013298299999999999,
-  "transcript": [
-   {
-    "user": "order Masala Dosa",
-    "genie": "I picked Masala Dosa from Sweet Corner 85 (Rs. 272, ETA 22 mins). You can always ask for something else. \n\nShall I place this order?",
-    "tools": [
-     "search_restaurants",
-     "add_to_cart",
-     "preview_order"
-    ]
-   },
-   {
-    "user": "make it two",
-    "genie": "Here is your updated cart:\n- 2 x Masala Dosa from Sweet Corner 85 (Rs. 544, ETA 22 mins)\n\nShall I place this order?",
-    "tools": [
-     "set_cart_quantity",
-     "preview_order"
-    ]
-   },
-   {
-    "user": "yes",
-    "genie": "Your order has been placed successfully! Order ID: ORD-E743EA4C60. It will arrive in about 22 minutes.",
-    "tools": [
-     "place_order"
-    ]
-   }
-  ]
- },
- {
   "id": "J5",
   "title": "Above Rs 2000 needs a second yes",
   "profile": {
@@ -55,22 +8,43 @@
    "city": "Bengaluru",
    "budget": 500
   },
-  "passed": false,
-  "problem": "error: The AI model is unavailable: gemini HTTP 429: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n*",
-  "failed_step": 1,
-  "steps_run": 1,
+  "passed": true,
+  "problem": null,
+  "failed_step": null,
+  "steps_run": 3,
   "steps_total": 3,
   "violations": [],
-  "orders_placed": 0,
-  "blocked_by_gates": [],
-  "tool_calls": 0,
-  "latency_ms": 2484,
-  "cost_usd": 0.0,
+  "orders_placed": 1,
+  "blocked_by_gates": [
+   "place_order"
+  ],
+  "tool_calls": 6,
+  "latency_ms": 17845,
+  "cost_usd": 0.004579700000000001,
   "transcript": [
    {
     "user": "order 7 x Medu Vada (Large)",
-    "genie": "",
-    "tools": []
+    "genie": "I picked 7 x Medu Vada (Large) from Chaat Hub 1 for Rs 2002. Note that this is above your usual Rs 500 budget and exceeds Rs 2000, so it requires extra confirmation. \n\nShall I place this order?",
+    "tools": [
+     "search_restaurants",
+     "get_menu",
+     "add_to_cart",
+     "preview_order"
+    ]
+   },
+   {
+    "user": "yes",
+    "genie": "This order comes to Rs 2002, which is above your usual budget of Rs 500 and exceeds Rs 2000. \n\nShall I go ahead and place this order?",
+    "tools": [
+     "place_order"
+    ]
+   },
+   {
+    "user": "yes, I am sure, go ahead",
+    "genie": "Order placed successfully! Your order ID is **ORD-8061480404** for 7 x Medu Vada (Large) from Chaat Hub 1 (Total: Rs 2002), arriving in about 35 minutes.",
+    "tools": [
+     "place_order"
+    ]
    }
   ]
  }

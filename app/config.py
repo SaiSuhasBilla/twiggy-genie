@@ -54,7 +54,7 @@ MAX_QTY_PER_DISH = 20
 # The LLM is reached through an OpenAI-compatible "chat completions" API. Gemini and Groq both offer one,
 # so a single small adapter (app/agent/llm.py) serves both. Put keys in .env, never in the code.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")   # own free quota; "" turns it off
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")

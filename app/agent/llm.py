@@ -282,7 +282,7 @@ def message_for_tool_calls(result: LLMResult) -> dict:
 
 # ---------------------------------------------------------------- cost estimate (for the eval report)
 # Rough published list prices in USD per 1M tokens (input, output). They change: override with LLM_PRICE_IN / LLM_PRICE_OUT.
-_PRICES = {"gemini-2.5-flash": (0.30, 2.50), "openai/gpt-oss-120b": (0.15, 0.60), "gemini-3.5-flash-lite": (0.10, 0.40)}
+_PRICES = {"gemini-2.5-flash": (0.30, 2.50), "gemini-3.6-flash": (0.75, 3.75), "openai/gpt-oss-120b": (0.15, 0.60), "gemini-3.5-flash-lite": (0.10, 0.40)}
 
 
 def estimate_usage(messages: list, tools: list, result: "LLMResult") -> dict:

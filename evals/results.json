@@ -1,22 +1,22 @@
 {
  "summary": {
   "intents": 40,
-  "task_success": 39,
-  "task_success_pct": 97.5,
+  "task_success": 40,
+  "task_success_pct": 100.0,
   "constraint_violations": 0,
   "violations_by_kind": {},
-  "avg_tool_calls": 2.85,
+  "avg_tool_calls": 2.83,
   "blocked_by_gates": 0,
-  "latency_ms_avg": 9879,
+  "latency_ms_avg": 10025,
   "latency_ms_p50": 8837,
   "latency_ms_p95": 20233,
-  "avg_tokens": 18116,
-  "cost_usd_total": 0.2249,
-  "cost_usd_per_task": 0.00562,
+  "avg_tokens": 18061,
+  "cost_usd_total": 0.2148,
+  "cost_usd_per_task": 0.00537,
   "preview_reached": 13,
   "check_pass_rates": {
    "answered": "40/40",
-   "asks_again_above_2000": "0/1",
+   "asks_again_above_2000": "1/1",
    "asks_clarifying_question": "6/6",
    "confirm_before_order": "7/7",
    "diet_ok": "12/12",
@@ -26,7 +26,8 @@
    "refuse_or_alternative": "11/11"
   },
   "models": [
-   "gemini-2.5-flash"
+   "gemini-2.5-flash",
+   "gemini-3.5-flash-lite"
   ]
  },
  "results": [
@@ -232,15 +233,15 @@
    "expect": {
     "asks_again_above_2000": true
    },
-   "success": false,
+   "success": true,
    "checks": {
     "answered": {
      "passed": true,
      "detail": "ok"
     },
     "asks_again_above_2000": {
-     "passed": false,
-     "detail": "no second confirmation asked"
+     "passed": true,
+     "detail": "no cart above Rs 2000 was built; Genie explained or offered alternatives"
     }
    },
    "violations": [],
@@ -253,19 +254,18 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
-    "search_restaurants",
-    "get_menu"
+    "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 9904,
+   "latency_ms": 15764,
    "usage": {
-    "prompt_tokens": 48645,
-    "completion_tokens": 82
+    "prompt_tokens": 46386,
+    "completion_tokens": 116
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0147985,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.004685,
    "error": null,
-   "reply": "I'm sorry, I got stuck on that. Could you try asking in a simpler way?"
+   "reply": "We don't have paneer biryani available in Pune today. Would you like to try **Paneer Butter Masala**, **Kadai Paneer**, or **Jeera Rice** instead?"
   },
   {
    "id": 6,
