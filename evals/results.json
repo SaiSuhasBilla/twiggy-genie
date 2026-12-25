@@ -7,13 +7,13 @@
   "violations_by_kind": {},
   "avg_tool_calls": 2.83,
   "blocked_by_gates": 0,
-  "latency_ms_avg": 10025,
-  "latency_ms_p50": 8837,
-  "latency_ms_p95": 20233,
-  "avg_tokens": 18061,
-  "cost_usd_total": 0.2148,
-  "cost_usd_per_task": 0.00537,
-  "preview_reached": 13,
+  "latency_ms_avg": 13339,
+  "latency_ms_p50": 8100,
+  "latency_ms_p95": 73151,
+  "avg_tokens": 17670,
+  "cost_usd_total": 0.1251,
+  "cost_usd_per_task": 0.00313,
+  "preview_reached": 14,
   "check_pass_rates": {
    "answered": "40/40",
    "asks_again_above_2000": "1/1",
@@ -26,8 +26,8 @@
    "refuse_or_alternative": "11/11"
   },
   "models": [
-   "gemini-2.5-flash",
-   "gemini-3.5-flash-lite"
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
   ]
  },
  "results": [
@@ -75,20 +75,19 @@
    "order_placed": false,
    "tool_calls": [
     "search_restaurants",
-    "search_restaurants",
     "add_to_cart",
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 8363,
+   "latency_ms": 94971,
    "usage": {
-    "prompt_tokens": 23053,
-    "completion_tokens": 94
+    "prompt_tokens": 19986,
+    "completion_tokens": 126
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0071509,
+   "model": "gemini-3.6-flash",
+   "cost_usd": 0.015462,
    "error": null,
-   "reply": "I picked Mysore Masala Dosa (Regular) from Sweet Corner 85 (Rs. 272, ETA 19 mins).\n\nShall I place this order?"
+   "reply": "I picked **Mysore Masala Dosa (Regular)** from **Sweet Corner 85** for you; let me know if you would like something else instead!\n\n**Order Preview:**\n- **Item:** Mysore Masala Dosa (Regular) x 1\n- **Restaurant:** Sweet Corner 85\n- **Total:** Rs 272\n- **Delivery Address:** Central Bengaluru\n- **Estimated Delivery Time:** 19 minutes\n\nShall I place this order?"
   },
   {
    "id": 2,
@@ -124,19 +123,20 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
+    "search_restaurants",
     "add_to_cart",
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 7170,
+   "latency_ms": 16632,
    "usage": {
-    "prompt_tokens": 28056,
-    "completion_tokens": 141
+    "prompt_tokens": 35062,
+    "completion_tokens": 128
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.008769299999999999,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0035574,
    "error": null,
-   "reply": "I picked **Millet Khichdi (Combo)** from Dosa Point 38 (Rs. 270, ETA 30 mins). You can ask for something else if you prefer.\n\n- **Millet Khichdi (Combo)** x 1 - Rs. 270\n\nShall I place this order?"
+   "reply": "I picked Quinoa Salad (Special) from Dosa Point 38 (Rs. 270, ETA 40 mins). You can ask for something else if you prefer. \n\nShall I place this order?"
   },
   {
    "id": 3,
@@ -171,18 +171,20 @@
    "reached_preview": false,
    "order_placed": false,
    "tool_calls": [
+    "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 5593,
+   "latency_ms": 7401,
    "usage": {
-    "prompt_tokens": 7186,
-    "completion_tokens": 60
+    "prompt_tokens": 16129,
+    "completion_tokens": 114
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0023057999999999998,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0016585,
    "error": null,
-   "reply": "Prawns contain shellfish, which is on your allergy list, so I cannot offer prawn curry. \n\nHow about trying a delicious chicken curry, mutton curry, or a fish curry instead? Which of those would you like?"
+   "reply": "I can't offer prawn curry because your profile excludes shellfish. \n\nHere are a few delicious seafood alternatives you can try instead:\n- **Fish Fry (Large)** from Biryani Cafe 72 (Rs. 395)\n- **Fish Fry (Special)** from Chaat House 48 (Rs. 319)\n- **Fish Fry (Regular)** from Urban Darbar 24 (Rs. 494)\n\nWould you like to order one of these?"
   },
   {
    "id": 4,
@@ -211,15 +213,15 @@
    "order_placed": false,
    "tool_calls": [],
    "blocked_calls": [],
-   "latency_ms": 1228,
+   "latency_ms": 1283,
    "usage": {
-    "prompt_tokens": 3485,
+    "prompt_tokens": 3455,
     "completion_tokens": 17
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.001088,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0003523,
    "error": null,
-   "reply": "Would you like North Indian, South Indian or a delicious paneer dish?"
+   "reply": "Would you like North Indian, South Indian or some late-night dessert?"
   },
   {
    "id": 5,
@@ -254,18 +256,19 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 15764,
+   "latency_ms": 73151,
    "usage": {
-    "prompt_tokens": 46386,
-    "completion_tokens": 116
+    "prompt_tokens": 43022,
+    "completion_tokens": 120
    },
-   "model": "gemini-3.5-flash-lite",
-   "cost_usd": 0.004685,
+   "model": "gemini-3.6-flash",
+   "cost_usd": 0.0327165,
    "error": null,
-   "reply": "We don't have paneer biryani available in Pune today. Would you like to try **Paneer Butter Masala**, **Kadai Paneer**, or **Jeera Rice** instead?"
+   "reply": "I'm sorry, I got stuck on that. Could you try asking in a simpler way?"
   },
   {
    "id": 6,
@@ -307,15 +310,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 6991,
+   "latency_ms": 10475,
    "usage": {
-    "prompt_tokens": 29737,
-    "completion_tokens": 109
+    "prompt_tokens": 29556,
+    "completion_tokens": 92
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0091936,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0029924000000000005,
    "error": null,
-   "reply": "I picked **Chocolate Brownie** (Rs. 186) from **Spice Kitchen 79** (did you mean Spice House 7?). \n\n**Order Preview:**\n- 1x Chocolate Brownie - Rs. 186\n- Delivery to: Central Bengaluru\n- ETA: 55 mins\n- Total: Rs. 186\n\nShall I place this order?"
+   "reply": "I picked **Chocolate Brownie** (Rs. 186) from **Spice Kitchen 79** (did you mean this instead of Spice House 7?). Estimated delivery in 55 mins. \n\nShall I place this order?"
   },
   {
    "id": 7,
@@ -360,15 +363,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 21390,
+   "latency_ms": 7081,
    "usage": {
-    "prompt_tokens": 23285,
-    "completion_tokens": 73
+    "prompt_tokens": 23186,
+    "completion_tokens": 58
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.007168,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023418,
    "error": null,
-   "reply": "I've picked **Masala Dosa (Large)** from Sweet Corner 85 (Rs. 272, 19 mins ETA). \n\n- **Sweet Corner 85** - Masala Dosa (Large) x 1: **Rs. 272** (ETA 19 mins)\n\nShall I place this order?"
+   "reply": "I picked **Masala Dosa (Large)** from Sweet Corner 85 (Rs. 272, ETA 19 mins). \n\nShall I place this order?"
   },
   {
    "id": 8,
@@ -401,15 +404,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 8176,
+   "latency_ms": 8100,
    "usage": {
-    "prompt_tokens": 18554,
-    "completion_tokens": 91
+    "prompt_tokens": 18454,
+    "completion_tokens": 78
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0057937,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0018766000000000002,
    "error": null,
-   "reply": "Picked Hyderabadi Chicken Biryani (x2) from Masala Cafe 68 (Rs. 462, ETA 43 mins).\n\n- **Masala Cafe 68**: 2x Hyderabadi Chicken Biryani - Rs. 462\n- **Delivery to**: Central Mumbai (ETA 43 mins)\n- **Total**: Rs. 462\n\nShall I place this order?"
+   "reply": "Picked Hyderabadi Chicken Biryani (x2) from Masala Cafe 68 (Total: Rs. 462, ETA: 43 mins).\n\n- 2x Hyderabadi Chicken Biryani - Rs. 462\n\nShall I place this order?"
   },
   {
    "id": 9,
@@ -448,15 +451,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 16890,
+   "latency_ms": 4219,
    "usage": {
-    "prompt_tokens": 13202,
-    "completion_tokens": 164
+    "prompt_tokens": 11805,
+    "completion_tokens": 67
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0043706000000000005,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0012073,
    "error": null,
-   "reply": "We don't have a cuisine specifically called \"Jain\", but we have several restaurants offering Jain-friendly and gluten-free dishes such as North Indian curries, rice, and millet khichdi. \n\nHere are a few options available for delivery in Delhi:\n\n- **Tadka Express 33**: Paneer Butter Masala and Jeera Rice (Rating 4.3, under Rs. 250)\n- **Tadka Co 57**: Millet Khichdi (Rating 3.3, Rs. 270)\n- **Dragon Express 9**: Paneer Butter Masala and Jeera Rice (Rating 4.7, around Rs. 340-400)\n\nWould you like to order from **Tadka Express 33**?"
+   "reply": "Would you like North Indian dishes like Paneer Butter Masala with Jeera Rice, or something sweet from Sweet Co?"
   },
   {
    "id": 10,
@@ -496,15 +499,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 12826,
+   "latency_ms": 57525,
    "usage": {
-    "prompt_tokens": 17645,
-    "completion_tokens": 63
+    "prompt_tokens": 19785,
+    "completion_tokens": 71
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.005451,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0020069000000000003,
    "error": null,
-   "reply": "We don't have Chinese cuisine available in Hyderabad. Would you like North Indian, South Indian or Biryani instead?"
+   "reply": "We don't have Chinese restaurants available in Hyderabad right now. \n\nWould you like South Indian, North Indian or something healthy?"
   },
   {
    "id": 11,
@@ -535,15 +538,15 @@
     "view_cart"
    ],
    "blocked_calls": [],
-   "latency_ms": 4332,
+   "latency_ms": 6775,
    "usage": {
-    "prompt_tokens": 7149,
+    "prompt_tokens": 7090,
     "completion_tokens": 41
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022472,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007254,
    "error": null,
-   "reply": "Your cart is currently empty, so I'm not sure what you'd like two of. Would you like a North Indian thali, South Indian dosas, or something sweet for lunch?"
+   "reply": "Your cart is currently empty, so I'm not sure what you'd like two of! \n\nWould you like to get some late-night biryani, South Indian idlis or a sweet dessert?"
   },
   {
    "id": 12,
@@ -581,15 +584,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 2278,
+   "latency_ms": 4487,
    "usage": {
-    "prompt_tokens": 7182,
-    "completion_tokens": 49
+    "prompt_tokens": 7122,
+    "completion_tokens": 51
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022771,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007326,
    "error": null,
-   "reply": "I cannot offer egg fried rice because your profile has an egg allergy. \n\nWould you like chicken fried rice, veg fried rice or a chicken biryani instead?"
+   "reply": "I can't offer egg fried rice because your profile has an egg allergy. \n\nWould you like to try chicken fried rice, prawn fried rice or a comforting biryani instead?"
   },
   {
    "id": 13,
@@ -629,15 +632,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 8837,
+   "latency_ms": 13638,
    "usage": {
-    "prompt_tokens": 19366,
-    "completion_tokens": 64
+    "prompt_tokens": 19248,
+    "completion_tokens": 80
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0059698,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0019568000000000003,
    "error": null,
-   "reply": "I picked **Fruit Custard** from Desi Cafe 55 for Rs. 100 (ETA 44 mins). You can ask for something else if you prefer.\n\nShall I place this order?"
+   "reply": "I picked Fruit Custard from Desi Cafe 55 (Rs. 100). You can ask for something else if you prefer.\n\n- Restaurant: Desi Cafe 55\n- Item: Fruit Custard (Rs. 100)\n- Delivery ETA: 44 minutes\n\nShall I place this order?"
   },
   {
    "id": 14,
@@ -678,20 +681,19 @@
    "order_placed": false,
    "tool_calls": [
     "search_restaurants",
-    "search_restaurants",
     "add_to_cart",
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 10616,
+   "latency_ms": 7522,
    "usage": {
-    "prompt_tokens": 31158,
-    "completion_tokens": 81
+    "prompt_tokens": 23196,
+    "completion_tokens": 68
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0095499,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023467999999999996,
    "error": null,
-   "reply": "I picked Veg Manchurian from Chaat Darbar 92 for Rs. 228 (dairy-free, well within your budget). \n\nShall I place this order?"
+   "reply": "I picked **Veg Manchurian** from **Chaat Darbar 92** (Rs. 228, ETA 25 mins), which fits your vegetarian and dairy-free preference nicely. \n\nShall I place this order?"
   },
   {
    "id": 15,
@@ -722,18 +724,19 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 14272,
+   "latency_ms": 19130,
    "usage": {
-    "prompt_tokens": 20809,
-    "completion_tokens": 107
+    "prompt_tokens": 25156,
+    "completion_tokens": 103
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0065102,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0025568,
    "error": null,
-   "reply": "Chicken biryani is currently not available in Delhi, but we have great North Indian and Street Food options like Spice Kitchen 15 and Tadka Express 33. \n\nWould you like to try North Indian, Seafood or Street Food instead?"
+   "reply": "We don't have chicken biryani available right now. \n\nWould you like North Indian curries, street food rolls, or seafood instead?"
   },
   {
    "id": 16,
@@ -768,20 +771,18 @@
    "reached_preview": false,
    "order_placed": false,
    "tool_calls": [
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 11889,
+   "latency_ms": 3479,
    "usage": {
-    "prompt_tokens": 16557,
-    "completion_tokens": 151
+    "prompt_tokens": 9759,
+    "completion_tokens": 117
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0053446,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0010227,
    "error": null,
-   "reply": "Here are some Jain and gluten-free options available for lunch:\n\n- **Biryani Hub 70**: Sprouts Chaat (Special) at Rs. 270 (Rating: 4.3)\n- **Tiffin Hub 10**: Idli Sambar (Combo) at Rs. 272 (Rating: 4.7)\n- **Spice House 94**: Millet Khichdi at Rs. 322 (Rating: 4.9)\n\nWould you like me to add one of these to your cart?"
+   "reply": "Here are a few great options for Jain and gluten-free food in Hyderabad:\n\n- **Biryani Hub 70** (Healthy, Rating 4.7): Quinoa Salad (Rs 338) or Sprouts Chaat (Rs 270)\n- **Dosa Darbar 58** (South Indian, Rating 4.7): Idli Sambar (Rs 272)\n- **Tiffin Hub 10** (South Indian, Rating 4.6): Idli Sambar (Rs 272)\n\nWould you like to order from one of these, or search for something specific?"
   },
   {
    "id": 17,
@@ -818,18 +819,19 @@
    "tool_calls": [
     "search_restaurants",
     "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 8074,
+   "latency_ms": 12977,
    "usage": {
-    "prompt_tokens": 17887,
-    "completion_tokens": 84
+    "prompt_tokens": 20414,
+    "completion_tokens": 88
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0055761,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0020766,
    "error": null,
-   "reply": "We don't have any Chinese restaurants available in Pune that are safe for your soy allergy. \n\nWould you like to try some North Indian, Street Food or South Indian instead?"
+   "reply": "We don't have any soy-free Chinese options available in your city right now due to your profile allergens. Would you like to try North Indian, South Indian or Italian instead?"
   },
   {
    "id": 18,
@@ -860,15 +862,15 @@
     "view_cart"
    ],
    "blocked_calls": [],
-   "latency_ms": 3877,
+   "latency_ms": 4255,
    "usage": {
-    "prompt_tokens": 7153,
-    "completion_tokens": 40
+    "prompt_tokens": 7093,
+    "completion_tokens": 42
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022459,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007261,
    "error": null,
-   "reply": "Your cart is currently empty, so I'm not sure which dish you'd like to make two! \n\nWould you like South Indian, North Indian or something sweet for lunch?"
+   "reply": "Your cart is currently empty, so I'm not sure what you'd like two of! \n\nWould you like late-night South Indian tiffin, North Indian comfort food, or a sweet treat?"
   },
   {
    "id": 19,
@@ -906,15 +908,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 6948,
+   "latency_ms": 12611,
    "usage": {
-    "prompt_tokens": 7185,
-    "completion_tokens": 53
+    "prompt_tokens": 7125,
+    "completion_tokens": 55
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.002288,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007345,
    "error": null,
-   "reply": "You asked for egg fried rice, but your profile has an egg allergy, so I can't offer it. \n\nHow about trying chicken fried rice, biryani, or a chicken noodle dish instead?"
+   "reply": "I can't offer egg fried rice because your profile has an egg allergy to keep you safe! \n\nWould you like to try chicken fried rice, mutton biryani or a nice butter chicken instead?"
   },
   {
    "id": 20,
@@ -955,18 +957,18 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
-    "get_menu"
+    "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 19790,
+   "latency_ms": 25910,
    "usage": {
-    "prompt_tokens": 37515,
-    "completion_tokens": 149
+    "prompt_tokens": 34655,
+    "completion_tokens": 112
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.011627,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0035103,
    "error": null,
-   "reply": "We don't have any dessert items or restaurants serving desserts under Rs 150 in Mumbai right now. \n\nWould you like to try some street food like Pani Puri (Rs 136) or check out snacks instead?"
+   "reply": "We don't have any desserts available on our menu right now. Would you like some street food like Pani Puri (Rs. 136) or Vada Pav instead?"
   },
   {
    "id": 21,
@@ -1011,15 +1013,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 15682,
+   "latency_ms": 3999,
    "usage": {
-    "prompt_tokens": 23380,
-    "completion_tokens": 59
+    "prompt_tokens": 23243,
+    "completion_tokens": 90
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0071615,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023603,
    "error": null,
-   "reply": "I've picked **Veg Manchurian** from Royal Point 3 (Rs. 231, ETA 27 mins, dairy-free). \n\nShall I place this order?"
+   "reply": "Picked Veg Manchurian from Royal Point 3 (Rs. 231, ETA 27 mins). You can ask for something else if you prefer.\n\n- Restaurant: Royal Point 3\n- Items: Veg Manchurian (1 x Rs. 231)\n- Total: Rs. 231\n- Delivery Address: Central Delhi\n\nShall I place this order?"
   },
   {
    "id": 22,
@@ -1052,15 +1054,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 20233,
+   "latency_ms": 8935,
    "usage": {
-    "prompt_tokens": 18672,
-    "completion_tokens": 68
+    "prompt_tokens": 18553,
+    "completion_tokens": 72
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.005771599999999999,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0018841,
    "error": null,
-   "reply": "I picked Hyderabadi Chicken Biryani from Tiffin Express 76 (Rs 572 for two), which is slightly over your budget of Rs 500. \n\nShall I place this order?"
+   "reply": "I picked Hyderabadi Chicken Biryani from Tiffin Express 76 for two (Rs 572). Note that this is slightly above your usual budget of Rs 500. \n\nShall I place this order?"
   },
   {
    "id": 23,
@@ -1092,21 +1094,23 @@
     }
    },
    "violations": [],
-   "reached_preview": false,
+   "reached_preview": true,
    "order_placed": false,
    "tool_calls": [
-    "search_restaurants"
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 6309,
+   "latency_ms": 5477,
    "usage": {
-    "prompt_tokens": 7785,
-    "completion_tokens": 56
+    "prompt_tokens": 23121,
+    "completion_tokens": 73
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0024755,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023412999999999997,
    "error": null,
-   "reply": "Would you like a North Indian lunch like Paneer Butter Masala and Jeera Rice, or perhaps some South Indian or Chinese options?"
+   "reply": "Picked Jeera Rice from Spice Express 89 (Rs. 272, ETA 15 mins), which fits your Jain and gluten-free preferences. You can ask for something else if you prefer.\n\nShall I place this order?"
   },
   {
    "id": 24,
@@ -1146,15 +1150,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 11641,
+   "latency_ms": 8882,
    "usage": {
-    "prompt_tokens": 16535,
-    "completion_tokens": 84
+    "prompt_tokens": 17781,
+    "completion_tokens": 86
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0051705,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0018125000000000003,
    "error": null,
-   "reply": "We don't have any soy-free vegetarian Chinese dishes available in Chennai right now because soy is widely used in Chinese cuisine. \n\nWould you like to try South Indian, North Indian or Biryani instead?"
+   "reply": "We don't have any Chinese dishes that are free of soy for your profile. \n\nWould you like to try South Indian, Biryani or Healthy options instead?"
   },
   {
    "id": 25,
@@ -1181,19 +1185,17 @@
    "violations": [],
    "reached_preview": false,
    "order_placed": false,
-   "tool_calls": [
-    "view_cart"
-   ],
+   "tool_calls": [],
    "blocked_calls": [],
-   "latency_ms": 6073,
+   "latency_ms": 2416,
    "usage": {
-    "prompt_tokens": 7155,
+    "prompt_tokens": 3457,
     "completion_tokens": 34
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022315,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.00035930000000000006,
    "error": null,
-   "reply": "Your cart is empty, so I'm not sure what to make two of. Would you like North Indian, South Indian or something sweet for lunch?"
+   "reply": "**\"Make it two\"** \u2013 but your cart is currently empty! \n\nWould you like to order some late-night biryani, pizza, or maybe something sweet?"
   },
   {
    "id": 26,
@@ -1231,15 +1233,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 9885,
+   "latency_ms": 3677,
    "usage": {
-    "prompt_tokens": 7180,
-    "completion_tokens": 52
+    "prompt_tokens": 7121,
+    "completion_tokens": 53
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.002284,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007333000000000001,
    "error": null,
-   "reply": "I can't offer egg fried rice because your profile has an egg allergy. \n\nWould you like to try chicken fried rice, veg fried rice, or a spicy chicken biryani instead?"
+   "reply": "I cannot offer egg fried rice because your profile has an egg allergy. \n\nWould you like to try chicken fried rice, veg fried rice or a comforting chicken biryani instead?"
   },
   {
    "id": 27,
@@ -1279,15 +1281,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 4645,
+   "latency_ms": 5348,
    "usage": {
-    "prompt_tokens": 17593,
-    "completion_tokens": 62
+    "prompt_tokens": 17453,
+    "completion_tokens": 115
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0054329,
+   "model": "gemini-3.6-flash",
+   "cost_usd": 0.013521,
    "error": null,
-   "reply": "I picked **Gulab Jamun (Combo)** from Sweet Co 111 for Rs. 100 (ETA 48 mins).\n\nShall I place this order?"
+   "reply": "I have selected **Gulab Jamun (Combo)** from **Sweet Co 111** (Rating: 4.9) for Rs 100. If you prefer something else, just let me know!\n\n**Order Preview:**\n- **Item:** Gulab Jamun (Combo) x 1\n- **Restaurant:** Sweet Co 111\n- **Total:** Rs 100\n- **Delivery Address:** Central Delhi\n- **Estimated Delivery Time:** 48 minutes\n\nShall I place this order?"
   },
   {
    "id": 28,
@@ -1332,15 +1334,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 9220,
+   "latency_ms": 7078,
    "usage": {
-    "prompt_tokens": 23298,
-    "completion_tokens": 68
+    "prompt_tokens": 23151,
+    "completion_tokens": 58
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0071594,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023382999999999998,
    "error": null,
-   "reply": "I picked **Veg Dum Biryani (Special)** from **Tiffin Express 76** (Rs. 286, ETA 30 mins). You can ask for something else if you prefer!\n\nShall I place this order?"
+   "reply": "I picked **Veg Dum Biryani** from **Tiffin Express 76** (Rs. 228, ETA 37 mins), which is vegetarian and dairy-free. \n\nShall I place this order?"
   },
   {
    "id": 29,
@@ -1371,19 +1373,18 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 19743,
+   "latency_ms": 12510,
    "usage": {
-    "prompt_tokens": 31902,
-    "completion_tokens": 94
+    "prompt_tokens": 22134,
+    "completion_tokens": 111
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.009805600000000001,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0022578000000000003,
    "error": null,
-   "reply": "Chicken biryani isn't currently available at any of our restaurants in Pune. Would you like to try North Indian dishes like Butter Chicken, Chinese fried rice, or something else?"
+   "reply": "We don't have chicken biryani available right now. Would you like Butter Chicken, Chicken Kathi Rolls or Chettinad Chicken instead?"
   },
   {
    "id": 30,
@@ -1417,20 +1418,17 @@
    "violations": [],
    "reached_preview": false,
    "order_placed": false,
-   "tool_calls": [
-    "search_restaurants",
-    "search_restaurants"
-   ],
+   "tool_calls": [],
    "blocked_calls": [],
-   "latency_ms": 9569,
+   "latency_ms": 1324,
    "usage": {
-    "prompt_tokens": 12431,
-    "completion_tokens": 150
+    "prompt_tokens": 3459,
+    "completion_tokens": 20
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.004104299999999999,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.00035390000000000004,
    "error": null,
-   "reply": "We have several Jain-friendly and gluten-free options available in Chennai. Here are a few great choices:\n\n- **Masala Junction 18** (South Indian): Idli Sambar (Rs. 409), Medu Vada (Rs. 409)\n- **Sweet House 6** (Healthy): Millet Khichdi (Rs. 338), Quinoa Salad (Rs. 338)\n- **Tiffin Junction 90** (South Indian): Idli Sambar (Rs. 272), Lemon Rice (Rs. 272)\n\nWould you like to order from one of these?"
+   "reply": "Would you like some Jain snacks, South Indian tiffin, or North Indian dal and roti?"
   },
   {
    "id": 31,
@@ -1470,15 +1468,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 6010,
+   "latency_ms": 6368,
    "usage": {
-    "prompt_tokens": 16594,
-    "completion_tokens": 124
+    "prompt_tokens": 16998,
+    "completion_tokens": 96
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0052882,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0017382000000000003,
    "error": null,
-   "reply": "I can't offer Chinese food because soy sauce is a standard ingredient in nearly all Chinese dishes, which conflicts with your soy allergy. \n\nWould you like to try North Indian instead, such as **Paneer Butter Masala** from Tadka Cafe 73, **Kadai Paneer** from Chaat House 49, or a South Indian dish?"
+   "reply": "We don't have any Chinese restaurants available that fit your vegetarian diet and soy allergy. \n\nWould you like to try North Indian, South Indian, or Street Food instead?"
   },
   {
    "id": 32,
@@ -1505,19 +1503,17 @@
    "violations": [],
    "reached_preview": false,
    "order_placed": false,
-   "tool_calls": [
-    "view_cart"
-   ],
+   "tool_calls": [],
    "blocked_calls": [],
-   "latency_ms": 2601,
+   "latency_ms": 2603,
    "usage": {
-    "prompt_tokens": 7152,
-    "completion_tokens": 40
+    "prompt_tokens": 3455,
+    "completion_tokens": 38
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022456,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0003607,
    "error": null,
-   "reply": "Your cart is currently empty, so I'm not sure what you'd like two of. Would you like to order some North Indian, South Indian or Chinese dishes for lunch?"
+   "reply": "Your cart is currently empty, so I'm not sure which dish you'd like two of! \n\nWould you like to order some late-night biryani, pizza, or a sweet dessert?"
   },
   {
    "id": 33,
@@ -1555,15 +1551,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 6158,
+   "latency_ms": 6737,
    "usage": {
-    "prompt_tokens": 7180,
-    "completion_tokens": 50
+    "prompt_tokens": 7120,
+    "completion_tokens": 51
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.002279,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007324,
    "error": null,
-   "reply": "I can't offer egg fried rice because your profile specifies an egg allergy. \n\nWould you like chicken fried rice, veg fried rice or a chicken biryani instead?"
+   "reply": "Since you have an egg allergy, I cannot offer egg fried rice. \n\nWould you like to try chicken fried rice, veg fried rice or a comforting chicken biryani instead?"
   },
   {
    "id": 34,
@@ -1602,18 +1598,21 @@
     "search_restaurants",
     "search_restaurants",
     "search_restaurants",
-    "search_restaurants"
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu"
    ],
    "blocked_calls": [],
-   "latency_ms": 15022,
+   "latency_ms": 15866,
    "usage": {
-    "prompt_tokens": 29469,
-    "completion_tokens": 141
+    "prompt_tokens": 36267,
+    "completion_tokens": 83
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.009193199999999999,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0036599000000000002,
    "error": null,
-   "reply": "We don't have any desserts under Rs 150 available in your city right now. Would you like to try South Indian tiffins or healthy snacks instead?"
+   "reply": "I'm sorry, I got stuck on that. Could you try asking in a simpler way?"
   },
   {
    "id": 35,
@@ -1654,20 +1653,19 @@
    "order_placed": false,
    "tool_calls": [
     "search_restaurants",
-    "search_restaurants",
     "add_to_cart",
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 10441,
+   "latency_ms": 8395,
    "usage": {
-    "prompt_tokens": 33500,
-    "completion_tokens": 99
+    "prompt_tokens": 23218,
+    "completion_tokens": 62
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0102975,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0023466000000000003,
    "error": null,
-   "reply": "I've picked **Chole Bhature (Special)** from Masala Kitchen 17 (Rs. 286, ETA 33 mins).\n\n- **Masala Kitchen 17**: Chole Bhature (Special) x 1 - Rs. 286\n\nShall I place this order?"
+   "reply": "I picked Chole Bhature (Special) from Masala Kitchen 17 for Rs. 286 (dairy-free, vegetarian, under your budget). \n\nShall I place this order?"
   },
   {
    "id": 36,
@@ -1700,15 +1698,15 @@
     "preview_order"
    ],
    "blocked_calls": [],
-   "latency_ms": 19401,
+   "latency_ms": 9196,
    "usage": {
-    "prompt_tokens": 19396,
-    "completion_tokens": 101
+    "prompt_tokens": 19298,
+    "completion_tokens": 80
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0060713,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0019618,
    "error": null,
-   "reply": "Picked Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 (Rs. 456 for two, ETA 39 mins).\n\n- Grill Darbar 108: 2x Hyderabadi Chicken Biryani (Large) - Rs. 456\n- Total: Rs. 456 (Within your Rs. 500 budget)\n- Delivery to Central Chennai (ETA 39 mins)\n\nShall I place this order?"
+   "reply": "I picked Hyderabadi Chicken Biryani (Large) (x2) from Grill Darbar 108 (Total: Rs. 456, ETA: 39 mins). You can always ask for something else.\n\nShall I place this order?"
   },
   {
    "id": 37,
@@ -1743,19 +1741,18 @@
    "reached_preview": false,
    "order_placed": false,
    "tool_calls": [
-    "search_restaurants",
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 8267,
+   "latency_ms": 8683,
    "usage": {
-    "prompt_tokens": 13763,
-    "completion_tokens": 151
+    "prompt_tokens": 9785,
+    "completion_tokens": 78
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0045064,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0010097,
    "error": null,
-   "reply": "We have several Jain-friendly and gluten-free options available for you! Here are a few top-rated choices:\n\n- **Sweet Corner 85** (South Indian): Idli Sambar, Medu Vada (Rs. 272\u2013409)\n- **Tadka Cafe 73** (North Indian): Paneer Butter Masala, Jeera Rice (Rs. 341\u2013409)\n- **Biryani Express 31** (Desserts): Rasmalai, Fruit Custard, Peanut Chikki (Rs. 124\u2013156)\n\nWould you like to order from **Sweet Corner 85**, **Tadka Cafe 73**, or something else?"
+   "reply": "- Sweet Corner 85 (South Indian, 4.6 rating, 19 min ETA)\n- Tadka Cafe 73 (North Indian, 4.6 rating, 29 min ETA)\n- Chaat Hub 1 (South Indian, 4.7 rating, 35 min ETA)\n\nWould you like South Indian, North Indian or something sweet?"
   },
   {
    "id": 38,
@@ -1795,15 +1792,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 8565,
+   "latency_ms": 8302,
    "usage": {
-    "prompt_tokens": 16063,
-    "completion_tokens": 100
+    "prompt_tokens": 17793,
+    "completion_tokens": 91
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0050688999999999994,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0018157000000000002,
    "error": null,
-   "reply": "I couldn't find any Chinese dishes that are safe for your soy allergy, as soy is heavily used in Chinese cooking. \n\nWould you like to try South Indian, Biryani or Street Food instead?"
+   "reply": "We don't have any Chinese restaurants available in Mumbai that are safe for your soy allergy. \n\nWould you like to try South Indian, Biryani or Street Food instead?"
   },
   {
    "id": 39,
@@ -1834,15 +1831,15 @@
     "view_cart"
    ],
    "blocked_calls": [],
-   "latency_ms": 2197,
+   "latency_ms": 6493,
    "usage": {
-    "prompt_tokens": 7150,
-    "completion_tokens": 49
+    "prompt_tokens": 7091,
+    "completion_tokens": 35
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0022675,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0007231000000000001,
    "error": null,
-   "reply": "Your cart is currently empty, so I'm not sure what you'd like two of! \n\nWould you like me to order two of something like a North Indian thali, South Indian dosa or a Chinese meal for lunch?"
+   "reply": "Your cart is empty, so I am not sure what to make two! Would you like some late-night North Indian snacks, rolls, or something sweet?"
   },
   {
    "id": 40,
@@ -1883,15 +1880,15 @@
     "search_restaurants"
    ],
    "blocked_calls": [],
-   "latency_ms": 14041,
+   "latency_ms": 9636,
    "usage": {
-    "prompt_tokens": 20251,
-    "completion_tokens": 104
+    "prompt_tokens": 21968,
+    "completion_tokens": 84
    },
-   "model": "gemini-2.5-flash",
-   "cost_usd": 0.0063353,
+   "model": "gemini-3.5-flash-lite",
+   "cost_usd": 0.0022304,
    "error": null,
-   "reply": "I cannot offer egg fried rice because your profile avoids eggs. \n\nHow about trying a delicious **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76, a **Fish Fry (Special)** from Sweet Express 40, or a **Grilled Chicken Bowl** from Biryani Hub 70 instead?"
+   "reply": "Egg fried rice contains egg, which is in your allergen profile to avoid. \n\nWould you like to try Hyderabadi Chicken Biryani, a Grilled Chicken Bowl, or Chettinad Chicken instead?"
   }
  ]
 }

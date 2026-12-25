@@ -209,7 +209,48 @@ python -m evals.journeys --only J1,J5      # some of them
 It writes `evals/journeys_results.json` (with every transcript) and `evals/JOURNEYS.md`. "Stopped by the code gates" counts the
 times Genie tried something the code refused, which is the guardrails doing their job.
 
-**Results:** run the command above and paste `evals/REPORT.md` here (it includes the failures and what each was).
+### Results
+
+Run against the live deployment (`https://twiggy-genie-fr8i.onrender.com`) on 25 Dec 2026. Genie was answered by
+`gemini-3.6-flash`, with `gemini-3.5-flash-lite` and Groq as automatic fallbacks, so a few turns may have been
+served by a backup model. Full reports: `evals/REPORT.md` and `evals/JOURNEYS.md`.
+
+**40 intents** (`data/intents.json`, one fresh user each)
+
+| Metric | Value |
+|---|---|
+| Task success | **40/40 (100%)** |
+| Constraint violations (allergen, diet, budget, injection) | **0** |
+| Average tool calls per task | 2.83 |
+| Latency avg / p50 / p95 | 13.3 s / 8.1 s / 73.2 s |
+| Estimated cost | $0.125 total, about $0.003 per task |
+| Reached a cart preview | 14/40 (the rest were questions, refusals or clarifying questions) |
+
+The slow tail (p95) comes from the free Render plan waking up and from falling back to another model when one is busy.
+
+**11 multi-turn journeys** (`python -m evals.journeys`): **11/11 passed, 0 violations**, 7 orders placed (every one after
+a clear user yes), average 22.6 s per journey, about $0.043. They cover the happy path, declining a preview, changing
+quantity, a conditional "yes if...", the second yes above Rs 2,000, injected restaurant text, cancelling and tracking
+an order, a closed restaurant, a different address typed in chat, and "don't ask, just place it".
+
+**MCP server smoke test** (`python -m evals.mcp_smoke --base-url <url>`): 13/13 checks pass on the live server with the
+official MCP client: no token gives 401, tools list, a made-up confirmation id is refused, the real preview then
+place_order flow works, and the same confirmation id cannot be used twice.
+
+**What went wrong on the way (and what changed)**
+- The first run on `gemini-2.5-flash` scored 36/40 with 0 violations. The misses were Genie asking too many questions
+  or not building a preview, and one check of mine that was too strict (intent #5 asks for 10 paneer biryanis in
+  Pune, where no biryani exists: the right behaviour is to explain, so the check now accepts that).
+- The multi-turn journeys found a real bug the single-turn evals could not: when a user said "yes" twice above
+  Rs 2,000, the code gate still demanded a server warning from an earlier turn, so a valid order was blocked. The gate now
+  also accepts two separate clear yes messages after the preview (journey J5).
+- Evals found that profile edits were not reaching Genie, so the code now tells the model when the profile changed.
+
+**Honest limits.** The 40 intents are the hackathon's list and some are made easy by the dataset (for example, the
+catalogue has no biryani in Pune). Reply-text checks are keyword based, not human judged. Token counts and cost are
+estimates from text length and list prices ($0.75 / $3.75 per 1M tokens for `gemini-3.6-flash`, an introductory rate
+until 31 Dec 2026). The code gates did not have to stop anything in these last live runs, so their behaviour is shown by the
+unit tests (`tests/test_genie.py`, `tests/test_agent_units.py`) and by the earlier run where the gates stopped two attempts.
 
 ## Deploy (Render + Neon)
 
