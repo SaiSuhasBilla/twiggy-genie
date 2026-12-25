@@ -52,7 +52,7 @@ model is whether an order is placed: that is decided by the gates above.
 
 1. The user's message arrives at `POST /api/chat` with their bearer token. The chat session is kept on the server and is
    bound to that user (a browser cannot forge history or "the user said yes").
-2. Genie connects to `/mcp` with the same token, lists the tools and calls the model (Gemini, falling back to Groq).
+2. Genie connects to `/mcp` with the same token, lists the tools and calls the model (Gemini `gemini-3.6-flash`, then a lighter Gemini model, then Groq; a provider that is rate limited is skipped for 60 seconds).
 3. Each tool call goes through `gates.check_call` first, then the MCP server. Results are cleaned and sent back.
 4. Events (text, tool call, tool result, cart preview, order, cart changed) stream to the browser as Server-Sent Events.
 5. The loop stops after 8 steps. If a turn fails half-way, the history is cut back so it never holds a dangling tool call.

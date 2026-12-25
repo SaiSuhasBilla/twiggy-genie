@@ -124,7 +124,7 @@ https://console.groq.com/keys, put them in `.env` as `GEMINI_API_KEY=` / `GROQ_A
 python -m app.agent.check_llm      # sends a tiny question and a tool call to each configured provider
 ```
 
-If both keys are set, Genie tries Gemini first and falls back to Groq if Gemini is rate-limited or down.
+If both keys are set, Genie tries Gemini first (`gemini-3.6-flash`), then a lighter Gemini model, then Groq. A provider that is rate-limited or down is skipped for 60 seconds. Groq's free tier allows only about 8,000 tokens per minute, so it is a last resort and not a full replacement.
 
 **What the page does:** streamed answers, every tool call shown as a collapsible line, a cart preview card with
 Yes/No buttons, a live cart panel, live order tracking (server-sent events) with a cancel button, an editable profile,
