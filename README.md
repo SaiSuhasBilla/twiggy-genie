@@ -2,9 +2,37 @@
 
 Twiggy food-delivery backend, an MCP server that exposes it to AI assistants, and "Genie", Twiggy's own chat agent.
 
-**Status: Phase 5 of 5** - data model, auth, search/menu with ETA, diet and allergen guardrails, carts, confirmation ids,
-orders with a status simulator, the MCP server at `/mcp`, and the Genie chat agent with its web page at `/`.
-The eval script is in `evals/`.
+**Live app:** https://twiggy-genie-fr8i.onrender.com (chat page `/`, API docs `/docs`, MCP server `/mcp`).
+The free host sleeps when idle, so the very first request can take up to a minute; a keep-alive monitor pings it every 5 minutes.
+
+## Test logins
+
+- **Chat page:** open the live link and use **Sign up**. Any email and an 8+ character password work; there is no email
+  verification. Set diet, allergens, city and budget in the profile box.
+- **Automated tests / MCP clients:** `POST /api/eval/token` with `{"diet","allergens","city","budget"}` returns
+  `{"token": "..."}`. Use it as `Authorization: Bearer <token>` on `/mcp` and on the REST API. These users have no password.
+- Quick check of the whole MCP flow: `python -m evals.mcp_smoke --base-url https://twiggy-genie-fr8i.onrender.com`
+
+## Feature status
+
+| Requirement | Status |
+|---|---|
+| M1 Accounts and profile (diet, allergens, city, budget, address) | Done |
+| M2 Commerce API: restaurants, menus, carts, orders, status simulator, seeded from the dataset | Done |
+| M3 MCP server (Streamable HTTP at `/mcp`, bearer auth, 11 typed tools, `place_order` needs a valid unexpired confirmation id) | Done |
+| M4 Genie chat: streaming, visible tool calls, live cart panel, one clarifying question, preview then wait for "yes" | Done |
+| M5 Guardrails in code: allergens, diet, ask again above Rs 2,000, ignore injected restaurant text | Done |
+| M6 Eval script: 40 intents plus 11 multi-turn journeys, results below | Done |
+| Extras | Live order tracker with cancel, remembered preferences, voice input and read-aloud, MCP smoke test |
+| Not built | Group orders (bonus). Chat history is kept in server memory, so a server restart ends open chats |
+
+## AI usage log
+
+I used Claude (Anthropic) as a coding assistant for this project: to discuss the architecture, to draft code, tests and
+documentation, and to explain errors. I ran, tested and changed what it produced, chose the stack (Python, FastAPI, vanilla JS, Neon),
+and ran the evals against the live deployment myself. The model inside Genie is Gemini (`gemini-3.6-flash`) with
+`gemini-3.5-flash-lite` and Groq (`openai/gpt-oss-120b`) as fallbacks. Safety rules are in code, not in the prompt, so the
+tests do not depend on any model.
 
 ## Run it locally
 

@@ -83,6 +83,19 @@ when it should.
 Render free web service (Singapore) plus Neon Postgres; `render.yaml` describes it. Tables are created and the dataset is
 loaded on first start. A keep-alive ping on `/api/health` stops the free plan sleeping.
 
+## Trade-offs
+
+- **Rules in code, not in the prompt.** A small model that sometimes ignores instructions is safe, because the server and the
+  gates refuse unsafe actions. The cost is that the model sometimes gets a refusal it has to explain.
+- **Order status computed from the clock** instead of a background worker: nothing to keep alive on a free host, but status is
+  approximate and one delivery minute is simulated as 3 seconds.
+- **Genie is an MCP client of its own server** (over loopback HTTP). It proves the tools work for any client and shares every
+  guarantee, at the price of one extra network hop per tool call.
+- **Server-side chat sessions in memory:** simple and cannot be forged by the browser, but they do not survive a restart or
+  several server copies. A database table would fix that.
+- **Postgres on Neon, free web host:** no money, but cold starts and rate limits; a keep-alive ping and a model fallback chain cover them.
+- **Vanilla JS front end:** no build step and easy to read, with less structure than a framework would give.
+
 ## Known limits
 
 - Tests of agent behaviour use a scripted model; real-model quality is measured by the eval script (`evals/`). Its reply-text checks are keyword based.
